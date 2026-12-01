@@ -16,6 +16,12 @@ redigest() {
     rm $1
 }
 
+# Make sure we have SSH keys
+if [ $( ssh-add -l | grep -q 'no identities' ; echo $? ) -eq 0 ] ; then
+    echo 'ERROR: No ssh keys.'
+    exit 1
+fi
+
 # Write out akamai global trust store set
 if ! scp -pq ${LSG}:${GLOBAL_SERVER} . ; then
     echo 'ERROR: failed to fetch global_server.xml.'
