@@ -1,6 +1,8 @@
 # trust-store-comparison
 
-No makefile, nothing to compile.  Just some bash, perl, and python3 scripts.
+Nothing to compile, just some bash, perl, and python3 scripts. A typical
+`make` will try fetch-certs (twice, to allow for EAA issues) to get
+the latest certs and then create output.
 
 *Right now this work on Akamai, and will need some tuning to make it
 work elsewhere.  PR's accepted.*
